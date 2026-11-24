@@ -1,0 +1,143 @@
+:root{
+  --papper:#faf7f2;
+  --bläck:#14181f;
+  --dämpad:#4a5260;
+  --accent:#1f8a70;
+  --accent-mörk:#136352;
+  --stjärna:#e8a33d;
+  --fel:#c9503f;
+  --kort:#ffffff;
+  --linje:#e3ddd2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  background:var(--papper);
+  color:var(--bläck);
+  font:400 18px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  touch-action:manipulation;
+  overscroll-behavior:none;
+  -webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,p{margin:0}
+
+/* ---------- Startskärm ---------- */
+#startskarm{
+  position:fixed;inset:0;z-index:40;
+  display:grid;place-items:center;
+  background:var(--papper);
+  padding:16px;overflow:auto;
+}
+.sk-inner{width:min(92vw,560px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sk-ikon{width:clamp(72px,12vmin,108px);height:auto;border-radius:26%;box-shadow:0 8px 22px rgba(20,24,31,.14)}
+#startskarm h1{font-size:clamp(32px,6.4vmin,58px);font-weight:800;letter-spacing:-.028em}
+.sk-tagline{color:var(--dämpad);font-size:clamp(16px,2.3vmin,22px)}
+.sk-taggar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:2px}
+.sk-taggar span{
+  font-size:clamp(13px,1.7vmin,16px);font-weight:600;color:var(--accent-mörk);
+  background:color-mix(in srgb,var(--accent) 12%,#fff);
+  padding:5px 12px;border-radius:999px
+}
+.sk-play{
+  margin-top:8px;border:0;background:var(--accent);color:#fff;font-weight:700;
+  font-size:clamp(19px,2.8vmin,26px);
+  padding:16px 44px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;
+  box-shadow:0 10px 22px rgba(31,138,112,.34);min-height:56px;
+}
+.sk-play:active{transform:translateY(1px)}
+.sk-play svg{width:1em;height:1em;fill:#fff}
+.sk-fot{color:var(--dämpad);opacity:.85;font-size:clamp(12px,1.6vmin,15px)}
+.sk-laroplan{margin-top:6px;text-align:left;width:100%;color:var(--dämpad);font-size:14px}
+.sk-laroplan summary{font-size:14px;cursor:pointer;list-style:none;text-align:center;opacity:.8}
+.sk-laroplan p{margin-top:8px;line-height:1.4}
+.sk-kallor{margin-top:6px!important;font-size:13px;opacity:.9}
+
+/* ---------- Spelet ---------- */
+#spel{display:flex;flex-direction:column;height:100dvh;padding:8px clamp(8px,2vw,20px);gap:8px}
+.hud{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto}
+.hud-vanster{display:flex;align-items:center;gap:8px;min-width:0}
+.kotten-hud{width:clamp(28px,4.4vmin,40px);height:clamp(28px,4.4vmin,40px);display:inline-block}
+.kotten-hud svg{width:100%;height:100%}
+.hud-titel{font-weight:800;font-size:clamp(15px,2.2vmin,21px);letter-spacing:-.02em}
+.hud-mitten{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.rad{color:var(--dämpad);font-size:clamp(15px,1.9vmin,18px);font-weight:600}
+.stjarnor{font-size:clamp(17px,2.4vmin,23px);color:var(--stjärna);letter-spacing:2px}
+.hud-hoger{display:flex;gap:6px}
+.ikon-knapp{
+  min-width:clamp(44px,6vmin,56px);height:clamp(44px,6vmin,56px);padding:0 10px;border-radius:14px;
+  border:1px solid var(--linje);background:var(--kort);font-weight:700;font-size:clamp(15px,1.9vmin,18px);
+}
+.ikon-knapp[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ikon-knapp svg{width:24px;height:24px;fill:none;stroke:var(--bläck);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#ljud{display:flex;align-items:center;justify-content:center}
+.ikon-knapp:active{background:var(--linje)}
+
+/* Tidslinje */
+.tid{flex:0 0 auto;height:10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,#fff);overflow:hidden}
+.tid-fyll{height:100%;width:100%;border-radius:999px;background:var(--accent);transition:width .2s linear}
+
+/* Läsrutan */
+.lasruta{
+  flex:1 1 auto;min-height:0;position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3vmin,26px);
+  background:var(--kort);border:1px solid var(--linje);border-radius:22px;
+  padding:clamp(12px,3vmin,28px);overflow:hidden;
+}
+.fixpunkt{width:12px;height:12px;border-radius:50%;background:var(--stjärna);opacity:.85;flex:0 0 auto}
+.rad-text{
+  font-size:clamp(26px,6.4vmin,68px);line-height:1.18;font-weight:700;letter-spacing:.005em;
+  text-align:center;max-width:24ch;word-break:normal;overflow-wrap:break-word;
+}
+.rad-mal{color:var(--dämpad);font-size:clamp(14px,1.9vmin,18px);opacity:.85}
+
+/* Kontroller */
+.kontroller{flex:0 0 auto;display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap}
+.tempo{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--dämpad)}
+.tempo input{width:clamp(120px,26vw,240px);height:34px}
+.nasta{
+  border:0;background:var(--accent);color:#fff;font-weight:700;
+  font-size:clamp(19px,2.7vmin,25px);
+  padding:16px 40px;border-radius:999px;min-height:64px;min-width:min(60vw,320px);
+  box-shadow:0 10px 20px rgba(31,138,112,.3);
+}
+.nasta:active{transform:translateY(1px)}
+
+/* ---------- Overlays ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:30;background:var(--papper);
+  display:grid;place-items:center;padding:16px;overflow:auto;
+}
+.overlay-inner{width:min(94vw,620px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.kotten-fraga,.kotten-slut{width:clamp(72px,12vmin,110px);height:clamp(72px,12vmin,110px);display:inline-block}
+.kotten-fraga svg,.kotten-slut svg{width:100%;height:100%}
+.fraga-titel{font-size:clamp(22px,3.6vmin,34px);font-weight:800}
+.fraga-text{font-size:clamp(19px,2.7vmin,26px);max-width:34ch}
+.fraga-alt{display:flex;flex-direction:column;gap:10px;width:min(92vw,520px)}
+.fraga-alt button{
+  border:1px solid var(--linje);background:var(--kort);border-radius:16px;
+  min-height:64px;padding:12px 18px;font-size:clamp(18px,2.4vmin,23px);font-weight:600;text-align:left;
+}
+.fraga-alt button:active{background:var(--linje)}
+.fraga-alt button.rätt{background:color-mix(in srgb,var(--accent) 20%,#fff);border-color:var(--accent)}
+.fraga-alt button.fel{background:color-mix(in srgb,var(--fel) 16%,#fff);border-color:var(--fel)}
+.fraga-svar{font-size:clamp(16px,2.1vmin,20px);color:var(--dämpad);min-height:1.2em}
+
+.slut-titel{font-size:clamp(26px,4.4vmin,42px);font-weight:800}
+.slut-siffror{display:flex;gap:clamp(14px,4vw,40px);flex-wrap:wrap;justify-content:center}
+.slut-siffror div{display:flex;flex-direction:column;align-items:center}
+.slut-siffror b{font-size:clamp(30px,5.4vmin,52px);color:var(--accent-mörk)}
+.slut-siffror span{font-size:clamp(13px,1.8vmin,17px);color:var(--dämpad)}
+.slut-stjarnor{font-size:clamp(24px,4vmin,40px);color:var(--stjärna);letter-spacing:4px}
+.slut-knappar{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.slut-knappar .nasta{min-width:auto}
+
+[hidden]{display:none!important}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+}
+@media (prefers-reduced-motion: no-preference){
+  .pulsa{animation:puls 1.1s ease-in-out infinite}
+  @keyframes puls{0%,100%{transform:scale(1);box-shadow:0 10px 20px rgba(31,138,112,.3)}50%{transform:scale(1.045);box-shadow:0 14px 30px rgba(31,138,112,.5)}}
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snabbläsaren – läs en hel rad i taget</title>
+<meta name="description" content="Träna läshastighet: läs en rad i taget med blicken fäst på mitten, öka antalet ord per rad och svara på en förståelsefråga. Riktiga faktatexter med källa. Åk 4–9, svenska. Gratis, ingen inloggning.">
+<meta name="theme-color" content="#faf7f2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:title" content="Snabbläsaren – läs en hel rad i taget">
+<meta property="og:description" content="Träna läshastighet och läsförståelse med riktiga faktatexter. Åk 4–9.">
+<meta property="og:image" content="og.png">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="styles.css">
+<script src="https://www.skolappar.com/kotten.js" defer></script>
+</head>
+<body>
+
+<!-- START:startskarm -->
+<div id="startskarm">
+  <div class="sk-inner">
+    <img class="sk-ikon" src="icon-192.png" alt="" width="96" height="96">
+    <h1>Snabbläsaren</h1>
+    <p class="sk-tagline">Läs en hel rad i taget</p>
+    <div class="sk-taggar">
+      <span>Öva</span><span>Svenska</span><span>Åk 4–9</span>
+    </div>
+    <button class="sk-play" id="spela" aria-label="Spela Snabbläsaren">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+      Spela
+    </button>
+    <p class="sk-fot">Gratis · ingen inloggning · skolappar.com</p>
+    <details class="sk-laroplan">
+      <summary>Läroplanskoppling (Lgr22)</summary>
+      <p><b>Svenska, åk 4–6, centralt innehåll:</b> ”Gemensam och enskild läsning. Strategier för att förstå och tolka ord, begrepp och texter från olika medier. Att urskilja texters budskap, både det direkt uttalade och sådant som är indirekt uttryckt.”</p>
+      <p>Appen tränar läsning i bredare svep: eleven läser en hel rad i taget med blicken fäst på radens mitt, ökar antalet ord per rad och möter riktiga faktatexter. Efter varje genomläsning kommer en förståelsefråga så att det inte bara blir hastighet. Källa: Skolverket, läroplanen för grundskolan (Lgr22).</p>
+      <p class="sk-kallor"><b>Texterna:</b> skrivna för appen; faktan bygger på källan som anges vid varje text (t.ex. SMHI, NASA, Historiska museet).</p>
+    </details>
+  </div>
+</div>
+<!-- SLUT:startskarm -->
+
+<main id="spel" hidden>
+  <header class="hud">
+    <div class="hud-vanster">
+      <span class="kotten-hud" aria-hidden="true"></span>
+      <div class="hud-titel">Snabbläsaren</div>
+    </div>
+    <div class="hud-mitten">
+      <span class="rad" id="radtext">Rad –</span>
+      <span class="stjarnor" id="stjarnor" aria-label="stjärnor"></span>
+    </div>
+    <div class="hud-hoger">
+      <button class="ikon-knapp" id="auto" aria-pressed="false" aria-label="Automatisk bläddring">Auto</button>
+      <button class="ikon-knapp" id="hjalp" aria-label="Tips">?</button>
+      <button class="ikon-knapp" id="ljud" aria-label="Ljud på eller av">
+        <svg viewBox="0 0 24 24" aria-hidden="true" id="ljudikon"></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="tid" aria-hidden="true"><div class="tid-fyll" id="tidfyll"></div></div>
+
+  <section class="lasruta" id="lasruta">
+    <div class="fixpunkt" aria-hidden="true"></div>
+    <p class="rad-text" id="radtext2"></p>
+    <p class="rad-mal" id="radmal"></p>
+  </section>
+
+  <footer class="kontroller">
+    <div class="tempo" id="tempobox" hidden>
+      <label for="temposlider">Tempo</label>
+      <input id="temposlider" type="range" min="1" max="9" value="4" step="1" aria-label="Tempo">
+    </div>
+    <button class="nasta" id="nasta" aria-label="Nästa rad">Nästa rad</button>
+  </footer>
+</main>
+
+<!-- Lua: förståelsefråga -->
+<div class="overlay" id="fragaoverlay" hidden>
+  <div class="overlay-inner">
+    <span class="kotten-fraga" aria-hidden="true"></span>
+    <p class="fraga-titel" id="fragtitel">Fråga</p>
+    <p class="fraga-text" id="fragtext"></p>
+    <div class="fraga-alt" id="fragaalt"></div>
+    <p class="fraga-svar" id="fragasvar"></p>
+  </div>
+</div>
+
+<!-- Lua: slut -->
+<div class="overlay" id="slutoverlay" hidden>
+  <div class="overlay-inner">
+    <span class="kotten-slut" aria-hidden="true"></span>
+    <p class="slut-titel">Rundan är klar!</p>
+    <div class="slut-siffror">
+      <div><b id="slutordrad">–</b><span>ord per rad</span></div>
+      <div><b id="slutordmin">–</b><span>ord per minut</span></div>
+      <div><b id="slutratt">–</b><span>rätta svar</span></div>
+    </div>
+    <p class="slut-stjarnor" id="slutstjarnor" aria-label="stjärnor"></p>
+    <div class="slut-knappar">
+      <button class="nasta" id="igen">En runda till</button>
+    </div>
+  </div>
+</div>
+
+<!-- Tyst hjälp (för vuxna) -->
+<div class="overlay" id="hjalpoverlay" hidden>
+  <div class="overlay-inner">
+    <p class="fraga-titel">Så gör du</p>
+    <p class="fraga-text">Håll blicken på den lilla punkten i mitten av rutan. Läs hela raden på samma gång och tryck <b>Nästa rad</b>. Efter en stund läggs ett ord till per rad. Med <b>Auto</b> går raderna vidare själva i den takt du väljer.</p>
+    <div class="slut-knappar"><button class="nasta" id="hjalpstang">Stäng</button></div>
+  </div>
+</div>
+
+<script src="texter.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://snabblasaren.skolappar.com/sitemap.xml
