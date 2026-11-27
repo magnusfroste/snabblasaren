@@ -47,13 +47,7 @@
   function säg(text) {
     if (!ljudPa) return;
           try { if (window.__rost && window.__rost(text, true)) return; } catch (e) { }
-    try {
-      if (!("speechSynthesis" in window) || !text) return;
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = "sv-SE"; u.rate = 1.0; u.pitch = 1.05;
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(u);
-    } catch (e) { /* tal är ett plus */ }
+        console.warn('saknar mp3:', text);
   }
   function event_(namn, varde) {
     try { if (window.skolappar && window.skolappar.event) window.skolappar.event(namn, varde); } catch (e) {}
@@ -323,7 +317,7 @@
     ritaLjudikon(ljudPa);
     el("ljud").setAttribute("aria-label", ljudPa ? "Ljud på" : "Ljud av");
     if (!ljudPa) {
-      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+      try { if (window.__rostStopp) window.__rostStopp(); } catch (e) {}
       event_("sound_off");
     } else { ljud(660, 0.12, "sine"); }
   }
